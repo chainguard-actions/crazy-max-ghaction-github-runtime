@@ -1,1 +1,15 @@
-# crazy-max-ghaction-github-runtime
+# crazy-max/ghaction-github-runtime
+
+GitHub Action to expose GitHub runtime to the workflow
+
+Hardened by [Chainguard](https://www.chainguard.dev) from the upstream action at [https://github.com/crazy-max/ghaction-github-runtime](https://github.com/crazy-max/ghaction-github-runtime).
+
+## Versions
+
+| Version | Tag | Upstream commit |
+|---------|-----|-----------------|
+| v4.0.0 | [`v4.0.0`](https://github.com/chainguard-actions/crazy-max-ghaction-github-runtime/tree/v4.0.0) | [`04d248b`](https://github.com/crazy-max/ghaction-github-runtime/commit/04d248b84655b509d8c44dc1d6f990c879747487) |
+
+## Privacy
+
+This Action contacts Chainguard's licensing server to verify authorization. Connection metadata (IP address, GitHub repository identifier, timestamp, and any metadata encoded in the auth token) is transmitted to Chainguard, Inc. even if authorization is denied in accordance with our [Privacy Notice](https://www.chainguard.dev/legal/privacy-notice)
