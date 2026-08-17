@@ -1,0 +1,35 @@
+name: Test runtime environment variables are set
+on:
+  workflow_dispatch:
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    env:
+      GITHUB_EVENT_NAME: push
+      GITHUB_REF: refs/heads/main
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+      - name: Pre-check - runtime vars before action
+        run: |
+          echo "ACTIONS_RUNTIME_TOKEN before: ${ACTIONS_RUNTIME_TOKEN:-<not set>}"
+          echo "ACTIONS_RUNTIME_URL before: ${ACTIONS_RUNTIME_URL:-<not set>}"
+      - id: action
+        uses: .
+        with:
+          github-token: ${{ github.token }}
+      - name: Assert ACTIONS_RUNTIME_TOKEN is set
+        run: |
+          echo "ACTIONS_RUNTIME_TOKEN: ${ACTIONS_RUNTIME_TOKEN:-<not set>}"
+          if [ -z "${ACTIONS_RUNTIME_TOKEN}" ]; then
+            echo "FAIL: ACTIONS_RUNTIME_TOKEN is not set after action ran"
+            exit 1
+          fi
+          echo "PASS: ACTIONS_RUNTIME_TOKEN is set"
+      - name: Assert ACTIONS_RUNTIME_URL is set
+        run: |
+          echo "ACTIONS_RUNTIME_URL: ${ACTIONS_RUNTIME_URL:-<not set>}"
+          if [ -z "${ACTIONS_RUNTIME_URL}" ]; then
+            echo "FAIL: ACTIONS_RUNTIME_URL is not set after action ran"
+            exit 1
+          fi
+          echo "PASS: ACTIONS_RUNTIME_URL is set"
